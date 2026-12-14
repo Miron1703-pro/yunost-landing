@@ -206,3 +206,7 @@ html:has(#prospects:target), html:has(.assembly-skip:focus) {scroll-behavior: au
   .cover-study img, .page-study img {height: 280px}
   .table-study th,.table-study td {padding: 10px 6px}
 }
+
+.journal-intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:start;padding-block:clamp(36px,5vw,76px);border-bottom:1px solid var(--line)}
+.journal-intro h2{margin:0}
+@media(max-width:700px){.journal-intro{grid-template-columns:1fr;gap:20px}}
