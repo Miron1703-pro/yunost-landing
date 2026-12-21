@@ -45,41 +45,18 @@ for (const entry of chronology) {
 }
 showYear(chronology[0]);
 
-// На широком экране вертикальный путь раскрывает развороты слева направо.
-const journey = document.querySelector('.assembly-scroll');
-const journeyControls = journey.querySelector('.assembly-controls');
-const sheets = [...journey.querySelectorAll('.assembly-sheet')];
-const wideJourney = matchMedia('(min-width: 761px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-let scrollStep = 0;
-let frame = 0;
+const scanDialog = document.querySelector('.scan-dialog');
+const enlargedScan = scanDialog.querySelector('img');
+const scanCaption = scanDialog.querySelector('figcaption');
 
-function positionJourney() {
-  frame = 0;
-  if (!scrollStep) return;
-  const position = Math.max(0, -journey.getBoundingClientRect().top / scrollStep);
-  const index = Math.min(sheets.length - 1, Math.floor(position));
-  // Часть прокрутки оставляет разворот на месте для чтения.
-  const transition = Math.min(1, Math.max(0, (position - index - .35) / .65));
-  const progress = Math.min(sheets.length - 1, index + transition);
-  journey.style.setProperty('--offset', -100 * progress + '%');
+for (const link of document.querySelectorAll('.scan-link')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !scanDialog.showModal) return;
+
+    event.preventDefault();
+    enlargedScan.src = link.href;
+    enlargedScan.alt = link.querySelector('img').alt;
+    scanCaption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+    scanDialog.showModal();
+  });
 }
-
-function sizeJourney() {
-  const availableHeight = innerHeight - journeyControls.offsetHeight;
-  const fits = wideJourney.matches && sheets.every(sheet => sheet.offsetHeight <= availableHeight);
-  scrollStep = fits ? Math.round(innerHeight * .95) : 0;
-  journey.classList.toggle('is-pinned', fits);
-  if (fits) {
-    const travel = (sheets.length - 1 + .35) * scrollStep;
-    journey.style.setProperty('--journey-height', innerHeight + travel + 'px');
-    positionJourney();
-  }
-}
-
-window.addEventListener('scroll', () => {
-  if (scrollStep && !frame) frame = requestAnimationFrame(positionJourney);
-}, {passive: true});
-window.addEventListener('resize', sizeJourney);
-wideJourney.addEventListener('change', sizeJourney);
-document.fonts.ready.then(sizeJourney);
-sizeJourney();

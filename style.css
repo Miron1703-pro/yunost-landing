@@ -136,30 +136,6 @@ footer .eyebrow{margin-bottom:12px}footer a{color:var(--muted);font-size:14px}
 }
 .assembly-intro {padding-block: clamp(60px, 9vw, 136px) 36px}
 .assembly-intro h2 {max-width: 13em}
-.assembly-controls {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 5%;
-  pointer-events: none;
-}
-.assembly-skip {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 8px 16px;
-  color: #333929;
-  background: var(--paper);
-  border: 1px solid #797e65;
-  font-size: 15px;
-  text-decoration: none;
-  pointer-events: auto;
-}
-.assembly-skip:hover {background: #e6e7d8}
-html:has(#prospects:target), html:has(.assembly-skip:focus) {scroll-behavior: auto}
 .age-results {border-top: 1px solid var(--line)}
 #prospects .section-side .button {margin-top: 8px}
 .assembly-track {list-style: none; padding: 0; margin: 0}
@@ -167,12 +143,11 @@ html:has(#prospects:target), html:has(.assembly-skip:focus) {scroll-behavior: au
 .sheet-inner {
   width: min(100%, 1170px);
   margin: auto;
-  min-height: 65vh;
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 7%;
-  padding: clamp(36px, 5vw, 76px) 0;
+  padding: clamp(28px, 4vw, 52px) 0;
   border-top: 1px solid #93957b;
 }
 .sheet-label {font: bold .83rem/1.5 var(--mono); color: #565c40; text-transform: uppercase; letter-spacing: .1em}
@@ -180,13 +155,47 @@ html:has(#prospects:target), html:has(.assembly-skip:focus) {scroll-behavior: au
 .sheet-copy > p:last-child {font: clamp(20px, 1.6vw, 24px)/1.44 var(--serif); max-width: 24em}
 .specimen {min-width: 0; text-align: center}
 .specimen img {display: block; max-width: 100%; margin: auto}
-.cover-study img, .page-study img {height: min(44vh, 415px); width: auto; box-shadow: 3px 7px 10px #34332235}
+.cover-study img, .page-study img {height: min(38vh, 340px); width: auto; box-shadow: 3px 7px 10px #34332235}
 .cover-study img {transform: rotate(-4deg)}
 .cover-study figcaption {margin-top: 20px}
-.toc-study > div {height: clamp(210px, 24vw, 330px); overflow: hidden; border: 1px solid #b0aa95}
+.toc-study .scan-link {height: clamp(210px, 24vw, 330px); overflow: hidden; border: 1px solid #b0aa95}
 .toc-study img {width: 100%; height: 100%; object-fit: cover; object-position: center 50%}
+.scan-link {position: relative; display: inline-block; max-width: 100%; vertical-align: top}
+.toc-study .scan-link {display: block}
+.scan-action {position: absolute; inset: auto 0 0 auto; min-height: 44px; display: grid; place-items: center; padding: 4px 12px; background: var(--paper); color: var(--ink); border: 1px solid #797e65; font-size: 14px}
+.scan-link:hover .scan-action {color: var(--red); text-decoration: underline}
+.scan-dialog {width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: clamp(12px, 3vw, 24px); border: 1px solid var(--line); background: var(--paper); color: var(--ink)}
+.scan-dialog::backdrop {background: #191811bd}
+.scan-dialog form {display: flex; justify-content: flex-end; margin-bottom: 12px}
+.scan-dialog button {min-height: 44px; padding-inline: 14px; border: 1px solid #797e65; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer}
+.scan-dialog img {display: block; width: 100%; max-height: 72vh; object-fit: contain}
+.scan-dialog figcaption {text-align: center}
+html:has(.scan-dialog[open]) {overflow: hidden}
+.index-source {padding: 14px 16px; border-block: 1px solid #93957b; font: clamp(19px, 2vw, 25px)/1.4 var(--serif)}
+.index-reveal summary {width: fit-content; min-height: 44px; padding: 11px 0; color: var(--red); cursor: pointer}
+.index-reveal summary:hover {text-decoration: underline}
+.index-reveal .hide-records, .index-reveal[open] .show-records {display: none}
+.index-reveal[open] .hide-records {display: inline}
+.index-records {list-style: none; margin: 12px 0 8px; padding: 0}
 .index-card {background: #f7f1df; border: 1px solid #c8c0a9; box-shadow: 2px 3px 6px #34332219; text-align: left; padding: 12px 8% 18px; width: 87%; transform: rotate(-2deg)}
-.index-card + .index-card {margin: -5px 0 0 auto; transform: rotate(2deg)}
+.index-card + .scan-link {position: relative; display: inline-block; max-width: 100%; vertical-align: top}
+.toc-study .scan-link {display: block}
+.scan-action {position: absolute; inset: auto 0 0 auto; min-height: 44px; display: grid; place-items: center; padding: 4px 12px; background: var(--paper); color: var(--ink); border: 1px solid #797e65; font-size: 14px}
+.scan-link:hover .scan-action {color: var(--red); text-decoration: underline}
+.scan-dialog {width: min(900px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: clamp(12px, 3vw, 24px); border: 1px solid var(--line); background: var(--paper); color: var(--ink)}
+.scan-dialog::backdrop {background: #191811bd}
+.scan-dialog form {display: flex; justify-content: flex-end; margin-bottom: 12px}
+.scan-dialog button {min-height: 44px; padding-inline: 14px; border: 1px solid #797e65; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer}
+.scan-dialog img {display: block; width: 100%; max-height: 72vh; object-fit: contain}
+.scan-dialog figcaption {text-align: center}
+html:has(.scan-dialog[open]) {overflow: hidden}
+.index-source {padding: 14px 16px; border-block: 1px solid #93957b; font: clamp(19px, 2vw, 25px)/1.4 var(--serif)}
+.index-reveal summary {width: fit-content; min-height: 44px; padding: 11px 0; color: var(--red); cursor: pointer}
+.index-reveal summary:hover {text-decoration: underline}
+.index-reveal .hide-records, .index-reveal[open] .show-records {display: none}
+.index-reveal[open] .hide-records {display: inline}
+.index-records {list-style: none; margin: 12px 0 8px; padding: 0}
+.index-card {margin: -5px 0 0 auto; transform: rotate(2deg)}
 .index-card small,.index-card span,.index-card strong {display: block}
 .index-card small,.table-study caption {font: .85rem/1.4 var(--mono); color: var(--muted)}
 .index-card span {border-top: 1px solid var(--line); margin-top: 9px; padding-top: 7px; font-size: .85rem}
@@ -196,15 +205,11 @@ html:has(#prospects:target), html:has(.assembly-skip:focus) {scroll-behavior: au
 .table-study th, .table-study td {border-bottom: 1px solid #c6c1ac; padding: 12px clamp(4px,1vw,18px)}
 .table-study th {font: bold .85rem var(--mono); color: #454c35; border-block: 1px solid #838773}
 .table-study td {font: clamp(17px, 1.6vw, 24px)/1.25 var(--serif)}
-.assembly-scroll.is-pinned {height: var(--journey-height)}
-.is-pinned .assembly-window {position: sticky; top: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; align-items: center; overflow: clip}
-.is-pinned .assembly-track {display: flex; width: 100%; transform: translateX(var(--offset, 0%))}
-.is-pinned .assembly-sheet {flex: 0 0 100%; min-width: 0}
 @media (max-width: 760px) {
-  .sheet-inner {grid-template-columns: 1fr; gap: 28px; min-height: auto; padding: 44px 0 54px}
+  .sheet-inner {grid-template-columns: 1fr; gap: 24px; padding: 30px 0 38px}
   .sheet-copy h3 {font-size: clamp(38px, 8vw, 52px); margin: 12px 0}
   .specimen {width: min(100%, 460px); margin-inline: auto}
-  .cover-study img, .page-study img {height: 280px}
+  .cover-study img, .page-study img {height: min(280px, 70vw)}
   .table-study th,.table-study td {padding: 10px 6px}
 }
 
