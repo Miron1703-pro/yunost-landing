@@ -1,5 +1,6 @@
 const chart = document.querySelector('#chart');
 const detail = document.querySelector('#year-detail');
+const yearIssues = document.querySelector('#year-issues');
 const maximum = Math.max(...chronology.map(entry => entry.poems));
 
 function element(tag, value, className) {
@@ -7,6 +8,29 @@ function element(tag, value, className) {
   node.textContent = value;
   if (className) node.className = className;
   return node;
+}
+
+function publicationTitle(work) {
+  const title = '«' + work.title + '»';
+  return /^\d/.test(work.page) ? title + ', с. ' + work.page : title;
+}
+
+function showIssues(year) {
+  const groups = issuePublications[year].map(issue => {
+    const panel = document.createElement('details');
+    panel.append(element('summary', 'Что ещё печатали в № ' + issue.issue + '?'));
+    if (issue.works.length) {
+      const works = document.createElement('ul');
+      works.className = 'issue-works';
+      for (const work of issue.works) {
+        works.append(element('li', publicationTitle(work) + ' · ' + work.author));
+      }
+      panel.append(element('p', 'Другие названия из корпуса'), works);
+    }
+    panel.append(element('p', 'Авторы по оглавлению · ' + issue.authors.join(', '), 'issue-authors'));
+    return panel;
+  });
+  yearIssues.replaceChildren(...groups);
 }
 
 function showYear(entry) {
@@ -26,6 +50,7 @@ function showYear(entry) {
     works.append(item);
   }
   detail.replaceChildren(element('strong', entry.year), heading, works);
+  showIssues(entry.year);
 }
 
 for (const entry of chronology) {
@@ -44,6 +69,50 @@ for (const entry of chronology) {
   chart.append(button);
 }
 showYear(chronology[0]);
+
+const authorSelect = document.querySelector('#author-select');
+const authorYears = document.querySelector('#author-years');
+const authorIssues = document.querySelector('#author-issues');
+
+function showAuthorYear(year, issues) {
+  for (const button of authorYears.children) {
+    button.setAttribute('aria-pressed', String(button.textContent === year));
+  }
+  const entries = document.createElement('ul');
+  entries.className = 'issue-works';
+  for (const issue of issues) {
+    const item = element('li', '№ ' + issue.issue);
+    if (issue.works.length) {
+      item.append(element('span', issue.works.map(publicationTitle).join(' · ')));
+    }
+    entries.append(item);
+  }
+  const content = [element('h3', year + ' год'), entries];
+  if (issues.some(issue => !issue.works.length)) {
+    content.push(element('p', 'Номера взяты из оглавлений, названия — из текстового корпуса.', 'issue-authors'));
+  }
+  authorIssues.replaceChildren(...content);
+}
+
+function showAuthor() {
+  const years = Object.entries(authorPublications[authorSelect.value]);
+  const buttons = years.map(([year, issues]) => {
+    const button = element('button', year);
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'author-issues');
+    button.addEventListener('click', () => showAuthorYear(year, issues));
+    return button;
+  });
+  authorYears.replaceChildren(...buttons);
+  showAuthorYear(...years[0]);
+}
+
+for (const name of Object.keys(authorPublications)) {
+  authorSelect.append(element('option', name));
+}
+authorSelect.addEventListener('change', showAuthor);
+showAuthor();
+authorSelect.closest('.author-explorer').hidden = false;
 
 const scanDialog = document.querySelector('.scan-dialog');
 const enlargedScan = scanDialog.querySelector('img');
