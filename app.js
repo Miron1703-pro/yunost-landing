@@ -74,6 +74,20 @@ const authorSelect = document.querySelector('#author-select');
 const authorYears = document.querySelector('#author-years');
 const authorIssues = document.querySelector('#author-issues');
 
+const authorsWithTitles = Object.fromEntries(
+  Object.entries(authorPublications).flatMap(([name, publications]) => {
+    const years = Object.entries(publications).flatMap(([year, issues]) => {
+      const completeIssues = issues.flatMap(issue => {
+        const works = issue.works.filter(work => typeof work.title === 'string' && work.title.trim());
+        return Number.isInteger(issue.issue) && issue.issue > 0 && works.length
+          ? [{ ...issue, works }] : [];
+      });
+      return completeIssues.length ? [[year, completeIssues]] : [];
+    });
+    return years.length ? [[name, Object.fromEntries(years)]] : [];
+  })
+);
+
 function showAuthorYear(year, issues) {
   for (const button of authorYears.children) {
     button.setAttribute('aria-pressed', String(button.textContent === year));
@@ -82,20 +96,14 @@ function showAuthorYear(year, issues) {
   entries.className = 'issue-works';
   for (const issue of issues) {
     const item = element('li', '№ ' + issue.issue);
-    if (issue.works.length) {
-      item.append(element('span', issue.works.map(publicationTitle).join(' · ')));
-    }
+    item.append(element('span', issue.works.map(publicationTitle).join(' · ')));
     entries.append(item);
   }
-  const content = [element('h3', year + ' год'), entries];
-  if (issues.some(issue => !issue.works.length)) {
-    content.push(element('p', 'Номера взяты из оглавлений, названия — из текстового корпуса.', 'issue-authors'));
-  }
-  authorIssues.replaceChildren(...content);
+  authorIssues.replaceChildren(element('h3', year + ' год'), entries);
 }
 
 function showAuthor() {
-  const years = Object.entries(authorPublications[authorSelect.value]);
+  const years = Object.entries(authorsWithTitles[authorSelect.value]);
   const buttons = years.map(([year, issues]) => {
     const button = element('button', year);
     button.type = 'button';
@@ -107,12 +115,16 @@ function showAuthor() {
   showAuthorYear(...years[0]);
 }
 
-for (const name of Object.keys(authorPublications)) {
+const authorNames = Object.keys(authorsWithTitles);
+document.querySelector('#author-count').textContent = authorNames.length;
+for (const name of authorNames) {
   authorSelect.append(element('option', name));
 }
 authorSelect.addEventListener('change', showAuthor);
-showAuthor();
-authorSelect.closest('.author-explorer').hidden = false;
+if (authorNames.length) {
+  showAuthor();
+  authorSelect.closest('.author-explorer').hidden = false;
+}
 
 const scanDialog = document.querySelector('.scan-dialog');
 const enlargedScan = scanDialog.querySelector('img');
