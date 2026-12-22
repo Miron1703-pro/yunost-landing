@@ -88,13 +88,6 @@ h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;line-height:1.07}
 .issue-works li + li {margin-top: 6px}
 .issue-works li span {display: block}
 .issue-authors, .voice-list .issue-authors {font: 14px/1.5 Arial, sans-serif; color: var(--muted)}
-.author-explorer {margin-bottom: 24px}
-.author-explorer label {display: block; margin-bottom: 6px}
-.author-explorer select {width: min(100%, 320px); min-height: 44px; padding: 6px 10px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line)}
-.author-years {display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px}
-.author-years button {min-width: 50px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer}
-.author-years button[aria-pressed="true"] {border-color: var(--red); background: var(--red); color: white}
-.author-issues h3 {font-size: 24px}
 .voice-list details{border-top:1px solid var(--line)}
 .voice-list details:last-child{border-bottom:1px solid var(--line)}
 .voice-list summary{display:flex;align-items:center;justify-content:space-between;gap:1em;font:clamp(24px,2.4vw,34px)/1.2 var(--serif);letter-spacing:-.04em;padding:19px 0;list-style:none;cursor:pointer}

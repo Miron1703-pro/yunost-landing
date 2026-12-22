@@ -70,62 +70,6 @@ for (const entry of chronology) {
 }
 showYear(chronology[0]);
 
-const authorSelect = document.querySelector('#author-select');
-const authorYears = document.querySelector('#author-years');
-const authorIssues = document.querySelector('#author-issues');
-
-const authorsWithTitles = Object.fromEntries(
-  Object.entries(authorPublications).flatMap(([name, publications]) => {
-    const years = Object.entries(publications).flatMap(([year, issues]) => {
-      const completeIssues = issues.flatMap(issue => {
-        const works = issue.works.filter(work => typeof work.title === 'string' && work.title.trim());
-        return Number.isInteger(issue.issue) && issue.issue > 0 && works.length
-          ? [{ ...issue, works }] : [];
-      });
-      return completeIssues.length ? [[year, completeIssues]] : [];
-    });
-    return years.length ? [[name, Object.fromEntries(years)]] : [];
-  })
-);
-
-function showAuthorYear(year, issues) {
-  for (const button of authorYears.children) {
-    button.setAttribute('aria-pressed', String(button.textContent === year));
-  }
-  const entries = document.createElement('ul');
-  entries.className = 'issue-works';
-  for (const issue of issues) {
-    const item = element('li', '№ ' + issue.issue);
-    item.append(element('span', issue.works.map(publicationTitle).join(' · ')));
-    entries.append(item);
-  }
-  authorIssues.replaceChildren(element('h3', year + ' год'), entries);
-}
-
-function showAuthor() {
-  const years = Object.entries(authorsWithTitles[authorSelect.value]);
-  const buttons = years.map(([year, issues]) => {
-    const button = element('button', year);
-    button.type = 'button';
-    button.setAttribute('aria-controls', 'author-issues');
-    button.addEventListener('click', () => showAuthorYear(year, issues));
-    return button;
-  });
-  authorYears.replaceChildren(...buttons);
-  showAuthorYear(...years[0]);
-}
-
-const authorNames = Object.keys(authorsWithTitles);
-document.querySelector('#author-count').textContent = authorNames.length;
-for (const name of authorNames) {
-  authorSelect.append(element('option', name));
-}
-authorSelect.addEventListener('change', showAuthor);
-if (authorNames.length) {
-  showAuthor();
-  authorSelect.closest('.author-explorer').hidden = false;
-}
-
 const scanDialog = document.querySelector('.scan-dialog');
 const enlargedScan = scanDialog.querySelector('img');
 const scanCaption = scanDialog.querySelector('figcaption');
