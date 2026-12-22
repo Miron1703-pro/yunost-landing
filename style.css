@@ -51,14 +51,14 @@ figcaption span{font-family:var(--mono);color:var(--red);margin-right:9px}
 .numbers strong span{font-size:.6em;vertical-align:top;line-height:1.45;color:var(--red)}
 .numbers div>span{font-size:14px;color:var(--muted)}
 .section{padding-block:clamp(60px,7vw,110px)}
-.context,.voices,.methods{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%}
+.context,.methods{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%}
 .context{align-items:center}
 .page-figure{max-width:430px}
 .page-figure>div{background:#e2d9c6;padding:6% 14%;border:1px solid #c8bda8}
 .page-figure img{display:block;width:100%;height:auto;transform:rotate(-2deg);box-shadow:2px 4px 8px #392d2538}
 h2{font-size:clamp(44px,5.2vw,80px);letter-spacing:-.065em;line-height:.99;margin:22px 0}
 h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;line-height:1.07}
-.prose>p:not(.eyebrow),.intro,.voice-list p,.music-copy>p:not(.eyebrow){font:clamp(19px,1.6vw,23px)/1.43 var(--serif);margin-bottom:16px}
+.prose>p:not(.eyebrow),.intro,.music-copy>p:not(.eyebrow){font:clamp(19px,1.6vw,23px)/1.43 var(--serif);margin-bottom:16px}
 .routes,.resources{flex-wrap:wrap;font-size:14px;margin-top:23px}
 .routes{gap:4px 28px;font-size:clamp(20px,1.8vw,26px)}
 .routes a{display:inline-flex;align-items:center;min-height:44px;color:var(--red)}
@@ -87,10 +87,7 @@ h3{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.045em;line-height:1.07}
 .issue-works {margin: 8px 0 16px; padding-inline-start: 1.3em}
 .issue-works li + li {margin-top: 6px}
 .issue-works li span {display: block}
-.issue-authors, .voice-list .issue-authors {font: 14px/1.5 Arial, sans-serif; color: var(--muted)}
-.voice-list details{border-top:1px solid var(--line)}
-.voice-list details:last-child{border-bottom:1px solid var(--line)}
-.voice-list summary{display:flex;align-items:center;justify-content:space-between;gap:1em;font:clamp(24px,2.4vw,34px)/1.2 var(--serif);letter-spacing:-.04em;padding:19px 0;list-style:none;cursor:pointer}
+.issue-authors {font: 14px/1.5 Arial, sans-serif; color: var(--muted)}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font:22px var(--mono);color:var(--red)}
 details[open] summary:after{content:"−"}
@@ -116,7 +113,7 @@ footer .eyebrow{margin-bottom:12px}footer a{color:var(--muted);font-size:14px}
 .team-members{list-style:none;margin:0;padding:0}
 @media(max-width:850px){
  .hero{gap:4%}.credit-link{display:block;margin:12px 0 0;width:fit-content}
- .context,.voices,.methods{gap:5%}.methods{row-gap:35px}
+ .context,.methods{gap:5%}.methods{row-gap:35px}
  .year-button{font-size:11px}
 }
 @media(max-width:650px){
@@ -126,12 +123,12 @@ footer .eyebrow{margin-bottom:12px}footer a{color:var(--muted);font-size:14px}
  .credit-link{display:inline-block;margin:0 0 0 10px;font-size:12px}.lead{margin:18px 0;max-width:25em}
  .desk{aspect-ratio:1.45}.cover{width:44%;left:18%;top:11%}.contents{right:14%;height:74%;width:40%;top:14%}
  .numbers{grid-template-columns:1fr 1fr;gap:18px 0}.numbers div:nth-child(odd){border:0;padding-left:0}.numbers div{padding-left:18%}
- .context,.voices,.methods,.music{grid-template-columns:1fr;gap:24px}
+ .context,.methods,.music{grid-template-columns:1fr;gap:24px}
  .context .prose{grid-row:1}.page-figure{max-width:360px}.section{padding-block:52px}
  .chart{min-width:0;grid-template-columns:repeat(7,1fr);gap:10px 3px}.year-button{grid-template-rows:54px auto;min-height:44px;font-size:13px}
  .year-detail{grid-template-columns:auto 1fr;gap:14px 6%;min-height:0}.year-detail ul{grid-column:1/-1}.year-detail h3{margin-top:4px}
  .music{padding:30px 6%;grid-template-columns:1fr}.record{width:145px;margin-bottom:-2px}.record small{font-size:6px}.record i{font-size:20px}
- .section-side h2{margin-bottom:0}.voice-list p{font-size:19px}
+ .section-side h2{margin-bottom:0}
  .journal{align-items:start;flex-direction:column}
  footer{flex-direction:column}footer br{display:none}
 }
